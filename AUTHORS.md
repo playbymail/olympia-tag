@@ -4,9 +4,12 @@
 
 Olympia was created by **Rich Skrenta** (Copyright 1993 — the original sources
 are public domain). The engine in this repository is **TAG** ("The Age of
-Gods"), the largest and newest of the four Olympia play-by-mail strategy game
-engines — it extends the base game with artifacts, religion, quests, hero
-skills, effects, mining, ranger skills, and ship crafting, and descends from G3.
+Gods"), the largest of the four Olympia play-by-mail strategy game engines — it
+extends the base game with artifacts, religion, quests, hero skills, effects,
+mining, ranger skills, and ship crafting, and adds nations, scenarios, and a win
+condition. TAG's rules are by **Scott R. Turner** (*Olympia: The Age of Gods*,
+Copyright 1998; see `doc/r.texi`). It shares the Olympia core with G1–G3; whether
+it forked from G3 or from an earlier base is not established.
 
 ## Modernization & maintenance
 

@@ -4,10 +4,11 @@ Detailed record of the C11/64-bit modernization effort and build-system changes
 for the Olympia TAG engine. This is the long-form history; for the current
 build/test workflow and conventions see [CLAUDE.md](CLAUDE.md).
 
-TAG ("The Age of Gods") is the largest and newest of the four Olympia
-play-by-mail engines (~80K lines of C) — it extends the base game with artifacts,
-religion, quests, hero skills, effects, mining, ranger skills, and ship crafting,
-and descends from G3. The code originally targeted **32-bit** systems. A phased
+TAG ("The Age of Gods") is the largest of the four Olympia play-by-mail engines
+(~80K lines of C) — it extends the base game with artifacts, religion, quests,
+hero skills, effects, mining, ranger skills, and ship crafting. It shares the
+Olympia core with G1–G3 but is a heavy rework rather than G3 plus additions;
+whether it forked from G3 or an earlier base is not established. The code originally targeted **32-bit** systems. A phased
 warning ladder (Phases 1–10, plus the project-wide format class, flag
 consolidation, and wired sanitizers) drove each 32→64-bit hazard class to zero
 and locked it as `-Werror`. That ladder is **complete** — every targeted class is

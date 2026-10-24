@@ -7,9 +7,15 @@ Guidance for working in the **Olympia TAG** repository.
 TAG (**"The Age of Gods"**) is the **largest** of the four Olympia play-by-mail
 (PBM) strategy game engines (~80K lines of C) — it extends the base game with
 artifacts, religion, quests, hero skills, effects, mining, ranger skills, and
-ship crafting. In the engine lineage it is the **newest**: it descends from G3
-(G3's `CLAUDE.md` calls G3 "the ancestor of the TAG engine"). This repo is a
-standalone CMake extraction of TAG from the original multi-engine monorepo.
+ship crafting, and adds nations, scenarios, and a win condition (rules in
+`doc/r.texi`, Scott R. Turner, 1998). It shares the Olympia core with G1–G3 but
+is a **heavy rework, not G3 plus additions**: nearly every shared source file
+has diverged, and TAG drops orders G3 still has (`bind`, `board`, `pledge`,
+`plugh`, `remail`, `research`, `surrender`, and G2's `improve`/`public`/`quest`).
+G3's `CLAUDE.md` calls G3 "the ancestor of the TAG engine", but the code does
+not show whether TAG forked from G3 or from an earlier base — treat the lineage
+as unverified. This repo is a standalone CMake extraction of TAG from the
+original multi-engine monorepo.
 
 The code is legacy K&R-style C originally targeting **32-bit** systems. The
 C11/64-bit modernization effort is **complete**: `olympia-tag` builds clean under
