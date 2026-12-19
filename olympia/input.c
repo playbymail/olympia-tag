@@ -431,7 +431,11 @@ exec_comp(const void *a, const void *b)
 	const int *ia = (const int *)a;
 	const int *ib = (const int *)b;
 
-	return bx[*ia]->temp - bx[*ib]->temp;
+	if (bx[*ia]->temp != bx[*ib]->temp)
+		return bx[*ia]->temp - bx[*ib]->temp;
+
+	/* Break precedence ties by entity ID so libc cannot reorder them (#43). */
+	return *ia - *ib;
 }
 
 
