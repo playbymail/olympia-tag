@@ -145,6 +145,7 @@ extern void ilist_rem_value(ilist *l, int n);
 extern void ilist_rem_value_uniq(ilist *l, int n);
 extern void ilist_scramble(ilist l);
 extern void ilist_shuffle(ilist l);
+extern void ilist_sort(ilist l, int (*compare)(const void *, const void *));
 extern void ilist_test(void);
 
 // 'item_ents_list' reallocing array definitions

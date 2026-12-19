@@ -42,7 +42,7 @@ output_order_comp(const void *a_ptr, const void *b_ptr)
 void
 sort_for_output(ilist l)
 {
-	qsort(l, (size_t) ilist_len(l), sizeof(int), output_order_comp);
+	ilist_sort(l, output_order_comp);
 }
 
 

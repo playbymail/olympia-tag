@@ -260,6 +260,16 @@ ilist_scramble(ilist l)
 }
 
 
+void
+ilist_sort(ilist l, int (*compare)(const void *, const void *))
+{
+    int len = ilist_len(l);
+    /* An empty ilist can be NULL, which qsort does not accept. */
+    if (len > 1)
+        qsort(l, (size_t) len, sizeof *l, compare);
+}
+
+
 /*
  *  Knuth, The Art of Computer Programming, Vol. 2 (Addison Wesley).
  *  Essentially, to shuffle A[1]...A[N]:
