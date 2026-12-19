@@ -524,26 +524,17 @@ char *
 nation_s(int n)
 {
   static char nation_title[80];
-  static char neutral_title[80];
+  int id = get_effect(n, ef_conceal_nation, 0, 0);
 
   nation_title[0] = 0;
-  neutral_title[0] = 0;
-  /*
-   *  Wed Apr 16 11:29:27 1997 -- Scott Turner
-   *
-   *  Check for a concealment.
-   *
-   */
-  if (get_effect(n,ef_conceal_nation, 0, 0)) {
-    int new_nation = get_effect(n,ef_conceal_nation, 0, 0);
-    assert(new_nation >= 1 && kind(new_nation) == T_nation);
-    if (rp_nation(new_nation)->neutral)
-      strcpy(neutral_title,", neutral");
-    sprintf(nation_title,", %s%s",rp_nation(new_nation)->name, neutral_title);
-  } else if (nation(n)) {
-    if (rp_nation(nation(n))->neutral)
-      strcpy(neutral_title,", neutral");
-    sprintf(nation_title,", %s%s",rp_nation(nation(n))->name, neutral_title);
+  if (id)
+    assert(id >= 1 && kind(id) == T_nation);
+  else
+    id = nation(n);
+
+  if (id) {
+    snprintf(nation_title, sizeof nation_title, ", %s%s",
+             rp_nation(id)->name, rp_nation(id)->neutral ? ", neutral" : "");
   } else if (subkind(n) == sub_garrison) {
     /*
      *  Special case for an uncommanded garrison?

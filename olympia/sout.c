@@ -129,7 +129,11 @@ comma_append(const char *s, const char *t)
  */
 
 
+#ifdef OPEN_MAX
 #define	MAX_FP		(OPEN_MAX - 20)
+#else
+#define	MAX_FP		(FOPEN_MAX - 10)
+#endif
 
 struct fp_ent {
 	FILE *fp;

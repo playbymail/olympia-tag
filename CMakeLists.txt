@@ -311,5 +311,15 @@ target_compile_features(olympia-tag PRIVATE c_std_11)
 target_compile_options(olympia-tag PRIVATE -DLINUX)
 olympia_compile_flags(olympia-tag)
 
+if (LINUX)
+    # Expose glibc's BSD string declarations under strict C11.
+    target_compile_definitions(olympia-tag PRIVATE _DEFAULT_SOURCE)
+    target_link_libraries(olympia-tag PRIVATE m)
+endif ()
+if (CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    # Empty out() and wout() formats emit intentional blank report lines.
+    target_compile_options(olympia-tag PRIVATE -Wno-format-zero-length)
+endif ()
+
 # Optional ASan/UBSan via the asan-ubsan preset (OLYMPIA_SANITIZE=ON).
 olympia_enable_sanitizers(olympia-tag)

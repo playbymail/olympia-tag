@@ -2014,12 +2014,17 @@ eat(char *fnam, int mail_now)
 	   *
 	   */
 	  fclose(fp);
-	  sprintf(buf,"egrep -v '#include' %s > /tmp/cpp1.%d;"
+	  int len = snprintf(buf, sizeof buf,
+		  "egrep -v '#include' %s > /tmp/cpp1.%d;"
 		  "%s -P -imacros %s/defines /tmp/cpp1.%d"
 		  " > /tmp/cpp.%d",
 		  fnam, getpid(),
 		  options.cpp,
 		  libdir, getpid(), getpid());
+	  if (len < 0 || (size_t)len >= sizeof buf) {
+	    fprintf(stderr, "Cannot build preprocessor command for %s.\n", fnam);
+	    return;
+	  }
 	  system(buf);
 	  sprintf(fnam_cpp, "/tmp/cpp.%d", getpid());
 	  fp = fopen(fnam_cpp, "r");

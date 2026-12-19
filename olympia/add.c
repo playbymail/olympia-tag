@@ -395,15 +395,13 @@ make_new_players_sup(char *acct, FILE *fp)
   full_name  = fetch_inp(fp);
   if (full_name == NULL)
     {
-      fprintf(stderr,"%s: Unable to add %s <%s>n",acct, full_name,email);
-      fprintf(stderr,"    partial read of full_name.");
+      fprintf(stderr,"%s: Unable to add player: partial read of full_name.\n",acct);
       return FALSE;
     }
   email	   = fetch_inp(fp);
   if (email == NULL)
     {
-      fprintf(stderr,"%s: Unable to add %s <%s>n",acct, full_name,email);
-      fprintf(stderr,"    partial read of email.");
+      fprintf(stderr,"%s: Unable to add %s: partial read of email.\n",acct, full_name);
       return FALSE;
     }
   nat	   = fetch_inp(fp);

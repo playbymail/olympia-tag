@@ -2019,12 +2019,10 @@ player_banner(void)
 int
 report_account_out(int pl, int who)
 {
-  char fnam[LEN];
+  const char *fnam = "/tmp/oly-acct.tmp";
   char cmd[LEN];
   FILE *fp;
   char *line;
-
-  sprintf(fnam, "/tmp/oly-acct.tmp");
 
   sprintf(cmd, "%s -a %s -A %s-old -g tag%d -p %s -s 4 > %s",
 	  options.accounting_prog,

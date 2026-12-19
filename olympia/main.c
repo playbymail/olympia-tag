@@ -1066,9 +1066,13 @@ preprocess(char *in, char *out, char *args)
 {
   char buf[LEN];
   int err = 0;
-  
-  sprintf(buf,"%s %s < %s > %s", 
-		  options.cpp, args, in, out);
+
+  int len = snprintf(buf, sizeof buf, "%s %s < %s > %s",
+                     options.cpp, args, in, out);
+  if (len < 0 || (size_t)len >= sizeof buf) {
+    fprintf(stderr, "Cannot build preprocessor command for %s.\n", in);
+    return 1;
+  }
   err = system(buf);
   if (err) {
     fprintf(stderr,"Error preprocessing %s.\n", in);
@@ -1151,7 +1155,7 @@ static void
 setup_html_dir(int pl)
 {
   char fnam[LEN];
-  char fnam2[LEN];
+  char fnam2[LEN + sizeof "/.htaccess" - 1];
   FILE *fp;
 	
   /* read and execute for all. */
