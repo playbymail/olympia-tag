@@ -2142,7 +2142,10 @@ scan_item(struct entity_item *p, int box_num)
 
 		switch (c)
 		{
-		case 'pl':	p->plural_name = str_save(t);	break;
+		case 'pl':
+			my_free(p->plural_name);
+			p->plural_name = str_save(t);
+			break;
 		case 'tg':	p->trade_good = atoi(t);	break;
 		case 'wt':	p->weight = (short)(atoi(t));		break;
 		case 'lc':	p->land_cap = (short)(atoi(t));		break;
